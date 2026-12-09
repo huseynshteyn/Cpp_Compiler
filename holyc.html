@@ -76,9 +76,6 @@ if (x > 10) "large\\n";
 else "small\\n";`,
 `U8 *name = "Huseyn";
 "Hello %s!\\n", name;`
-];',
-'I64 x = 42;\\nif (x > 10) "large\\n";\\nelse "small\\n";',
-'U8 *name = "Huseyn";\\n"Hello %s!\\n", name;'
 ];
 document.querySelectorAll('#snippets .snippet').forEach((button,i)=>button.addEventListener('click',()=>{
  editor.replaceSelection(snippets[i]||'');editor.focus();
