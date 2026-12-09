@@ -128,9 +128,9 @@ $('showCpp').addEventListener('click',()=>{output.textContent=translate(editor.g
 runButton.addEventListener('click',async()=>{
  runButton.disabled=true;runButton.textContent='Compiling…';status.textContent='Compiling';status.className='status';output.textContent='Sending program to compiler…';
  try{
-  const response=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'gcc-13.2.0',code:translate(editor.getValue()),stdin:stdin.value,options:'warning,gnu++17'})});
+  const response=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'gcc-13.2.0',code:translate(editor.getValue()),stdin:stdin.value,options:'gnu++17'})});
   const raw=await response.text();if(!response.ok)throw new Error('Compiler HTTP '+response.status+': '+raw.slice(0,400));
-  const data=JSON.parse(raw),parts=[];if(data.compiler_message||data.compiler_error||data.compiler_output)parts.push('COMPILER\\n'+[data.compiler_message,data.compiler_output,data.compiler_error].filter(Boolean).join('\\n'));if(data.program_message||data.program_output||data.program_error)parts.push('PROGRAM\\n'+[data.program_message,data.program_output,data.program_error].filter(Boolean).join('\\n'));
+  const data=JSON.parse(raw),parts=[];const compilerText=[data.compiler_message,data.compiler_output,data.compiler_error].filter(Boolean).join('\\n');if(compilerText.trim())parts.push('COMPILER\\n'+compilerText);const programText=[data.program_output,data.program_error].filter(Boolean).join('\\n');if(programText.trim())parts.push('PROGRAM\\n'+programText);
   output.textContent=parts.join('\\n\\n')||'(No output.)';const bad=String(data.status)!=='0'||!!data.signal;status.textContent=bad?'Finished with errors':'Success';status.className='status '+(bad?'err':'ok');
  }catch(e){output.textContent='Run failed: '+e.message;status.textContent='Error';status.className='status err';}
  finally{runButton.disabled=false;runButton.textContent='▶ Run code';}
