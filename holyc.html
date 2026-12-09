@@ -106,7 +106,7 @@ const runtime=[
 'static void SortI64(I64*a,I64 n){sort(a,a+n);} static void ReverseI64(I64*a,I64 n){reverse(a,a+n);} static I64 BinarySearchI64(const I64*a,I64 n,I64 x){I64 l=0,r=n;while(l<r){I64 m=(l+r)/2;if(a[m]<x)l=m+1;else r=m;}return l<n&&a[l]==x?l:-1;}',
 'static I64 LowerBoundI64(const I64*a,I64 n,I64 x){return lower_bound(a,a+n,x)-a;} static I64 UpperBoundI64(const I64*a,I64 n,I64 x){return upper_bound(a,a+n,x)-a;}',
 'static void Seed(U64 x){srand((unsigned int)x);} static I64 Rand(){return rand();} static I64 RandomRange(I64 lo,I64 hi){return lo+rand()%(hi-lo+1);}'
-].join('\\n');
+].join('\n');
 function translate(src){
  let code=src.replace(/\r\n?/g,'\n').replace(/^\s*#include\s*[<"][^>"]+[>"]\s*$/gm,'');
  const types='U0|I0|I8|I16|I32|I64|U8|U16|U32|U64|F64|Bool', funcs=[];
@@ -116,11 +116,11 @@ function translate(src){
   for(let i=open;i<code.length;i++){const c=code[i];if(q){if(esc)esc=false;else if(c==='\\\\')esc=true;else if(c===q)q='';continue;}if(c==='"'||c==="'"){q=c;continue;}if(c==='{')depth++;else if(c==='}'&&--depth===0){close=i;break;}}
   if(close<0)break;funcs.push({name:m[1],text:code.slice(m.index,close+1),start:m.index,end:close+1});re.lastIndex=close+1;
  }
- let body='',pos=0;for(const f of funcs){body+=code.slice(pos,f.start)+'\\n';pos=f.end;}body+=code.slice(pos);
+ let body='',pos=0;for(const f of funcs){body+=code.slice(pos,f.start)+'\n';pos=f.end;}body+=code.slice(pos);
  const outputFix=x=>x.replace(/(^|[;{}]\s*|\)\s*|else\s*)("(?:\\.|[^"\\])*")([ \t]*(?:,\s*[^;]+)?)\s*;/gm,(all,p,str,args)=>p+'Print('+str+(args.trim()?args:'')+');');
  body=outputFix(body);
  for(const f of funcs)body=body.replace(new RegExp('(^|[;{}]\\s*)'+f.name+'\\s*;(?=\\s*(?:$|\\n|}))','gm'),'$1'+f.name+'();');
- return runtime+'\\n'+funcs.map(f=>outputFix(f.text)).join('\\n')+'\\nint main(){\\n'+body+'\\nreturn 0;\\n}';
+ return runtime+'\n'+funcs.map(f=>outputFix(f.text)).join('\n')+'\nint main(){\n'+body+'\nreturn 0;\n}';
 }
 $('saveTemplate').addEventListener('click',()=>{try{saved=editor.getValue();localStorage.setItem(KEY,saved);status.textContent='Template saved';status.className='status ok';}catch(e){status.textContent='Save failed';status.className='status err';}});
 $('reset').addEventListener('click',()=>{editor.setValue(saved);stdin.value='';output.textContent='Saved template restored.';status.textContent='Template loaded';status.className='status';});
