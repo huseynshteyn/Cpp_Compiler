@@ -26,3 +26,12 @@ When you click **Run code**, the browser sends the source code and standard inpu
 ## Notes
 - The remote execution service has its own rate limits, compiler version, and execution limits.
 - C++ standard selection is sent as a compiler preference; the available compiler version is controlled by the execution service.
+
+
+## HolyC compiler
+
+Open the [HolyC browser compiler](./holyc.html) or its [compatibility library reference](./holyc-reference.html).
+
+The HolyC page translates a supported HolyC subset to C++17 and compiles it through the existing Wandbox GCC service. It includes common type aliases and helper functions for formatted output, strings, memory, math, conversions, and random numbers.
+
+**Compatibility boundary:** this is not a native TempleOS/HolyC compiler. TempleOS-specific facilities such as graphics, DolDoc, tasking, hardware access, compiler-time execution, and inline assembly are not implemented. See the compiler page for details.
