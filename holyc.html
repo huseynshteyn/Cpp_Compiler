@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>HolyC Compiler — CppForge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0f18;--panel:#121a28;--panel2:#182235;--line:#26344b;--muted:#91a0b8;--text:#e9effa;--blue:#70a5ff;--green:#61d6a5;--red:#ff7d88}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -20%,#1d3154 0,transparent 45%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#0b0f18e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px}.logo{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,#7bb2ff,#7068ed);display:grid;place-items:center;color:#08111f;font:800 15px 'DM Mono',monospace}.brand span{color:var(--blue)}a{color:var(--blue);text-decoration:none}.topnote{color:var(--muted);font-size:12px}main{max-width:1500px;margin:auto;padding:26px 4vw 48px}.intro{margin-bottom:20px}.eyebrow{color:var(--green);font:500 11px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}.intro h1{font-size:clamp(25px,3vw,36px);margin:7px 0 5px}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px;align-items:start}.maincol{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.toolbar{min-height:54px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.filetag{display:flex;align-items:center;gap:9px;font:12px 'DM Mono',monospace}.dot{width:8px;height:8px;border-radius:50%;background:#72a5ff}.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font:12px Manrope,sans-serif}button{cursor:pointer;border:0;font:700 12px Manrope,sans-serif;border-radius:8px;padding:9px 13px}.run{background:var(--green);color:#062116}.soft{background:var(--panel2);color:#c8d5e9;border:1px solid var(--line)}.editor-wrap{height:510px}.CodeMirror{height:100%;font:13px/1.7 'DM Mono',monospace;background:#0e1521}.CodeMirror-gutters{background:#0e1521;border-right:1px solid #202c40}.CodeMirror-linenumber{color:#586982}.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.subpanel,.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.subhead{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}.subhead small,.status{color:var(--muted);font:10px 'DM Mono',monospace}.subpanel textarea{width:100%;height:125px;resize:vertical;background:#0e1521;color:#dce7f8;border:0;outline:0;padding:12px;font:12px/1.6 'DM Mono',monospace}#output{height:155px;overflow:auto;white-space:pre-wrap;padding:13px;color:#c6d6ec;font:12px/1.6 'DM Mono',monospace}.status.ok{color:var(--green)}.status.err{color:var(--red)}aside{display:flex;flex-direction:column;gap:13px}.sidebox{padding:14px}.sidebox h3{font-size:13px;margin:0 0 10px}.sidebox p{color:var(--muted);font-size:11px;line-height:1.65;margin:0 0 9px}.snippets{display:grid;gap:6px}.snippet{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:#182235;border:1px solid #26344b;color:#d7e4f7;padding:8px 9px;font:11px 'DM Mono',monospace}.snippet span{color:#8295b4;font-size:10px}.refgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.refitem{padding:8px;background:#182235;border-radius:7px;color:#cbd9ed;font:10px 'DM Mono',monospace}.refitem b{display:block;color:var(--blue);font-weight:500;margin-bottom:3px}.notice{border:1px solid #334765;background:#152238;border-radius:9px;padding:10px;color:#b9cbe4;font-size:11px;line-height:1.6}.foot{color:#71819b;text-align:center;font-size:10px;margin-top:22px}@media(max-width:950px){.workspace{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}.editor-wrap{height:440px}}@media(max-width:620px){header{padding:0 14px}.topnote{display:none}main{padding:19px 12px}.bottomgrid,aside{grid-template-columns:1fr}.editor-wrap{height:390px}}
+</style></head><body>
+<header><div class="brand"><div class="logo">HC</div>Cpp<span>Forge</span> <span style="color:#91a0b8;font-weight:500">/ HolyC</span></div><div class="topnote"><a href="./index.html">← C++ compiler</a> · <a href="./holyc-reference.html">HolyC library reference ↗</a></div></header>
+<main><section class="intro"><div class="eyebrow">HolyC playground</div><h1>Write. Compile. Run.</h1><p>Write HolyC-style programs in your browser. Supported HolyC syntax is translated to C++17 and compiled using GCC.</p></section>
+<div class="workspace"><div class="maincol"><section class="panel"><div class="toolbar"><div class="filetag"><span class="dot"></span> main.HC · HolyC</div><div class="controls"><span class="select">HolyC → C++17 · GCC</span><button class="soft" id="showCpp">View C++</button><button class="soft" id="saveTemplate">Save template</button><button class="soft" id="reset">Reset</button><button class="run" id="run">▶ Run code</button></div></div><div class="editor-wrap"><textarea id="code" spellcheck="false">U0 Main()
+{
+    "Hello from HolyC!\n";
+    I64 a = 12;
+    I64 b = 30;
+    "12 + 30 = %d\n", a + b;
+}
+Main;</textarea></div></section>
+<div class="bottomgrid"><section class="subpanel"><div class="subhead">Standard input <small>stdin</small></div><textarea id="stdin" spellcheck="false" placeholder="Type input for your program here..."></textarea></section><section class="subpanel"><div class="subhead">Output <span class="status" id="status">Ready</span></div><div id="output">Your program output will appear here.</div></section></div></div>
+<aside><section class="sidebox"><h3>⚡ HolyC snippets</h3><p>Insert common language patterns.</p><div class="snippets" id="snippets">
+<button class="snippet" data-code="U0 Main()\n{\n    \\"Hello, world!\\\\n\\";\n}\nMain;">Hello world <span>output</span></button>
+<button class="snippet" data-code="I64 Add(I64 a, I64 b)\n{\n    return a + b;\n}">Function <span>function</span></button>
+<button class="snippet" data-code="I64 i;\nfor (i = 0; i < 10; i++)\n{\n    \\"%d\\\\n\\", i;\n}">For loop <span>loop</span></button>
+<button class="snippet" data-code="I64 n = 5;\nwhile (n > 0)\n{\n    \\"%d\\\\n\\", n;\n    n--;\n}">While loop <span>loop</span></button>
+<button class="snippet" data-code="I64 arr[5] = {5, 2, 4, 1, 3};\nI64 i;\nfor (i = 0; i < 5; i++) \\"%d \\", arr[i];">Array <span>data</span></button>
+<button class="snippet" data-code="I64 x = 42;\nif (x > 10) \\"large\\\\n\\";\nelse \\"small\\\\n\\";">If / else <span>condition</span></button>
+<button class="snippet" data-code="U8 *name = \\"Huseyn\\";\n\\"Hello %s!\\\\n\\", name;">String <span>text</span></button>
+</div></section>
+<section class="sidebox"><h3>Compatibility library</h3><div class="refgrid"><div class="refitem"><b>Output</b>Print, PutChars, PutChar</div><div class="refitem"><b>Strings</b>StrLen, StrCmp, StrCopy</div><div class="refitem"><b>Memory</b>MAlloc, Free, MemSet</div><div class="refitem"><b>Math</b>Abs, Sqrt, Pow, Sin</div><div class="refitem"><b>Convert</b>ToI64, ToU64, ToF64</div><div class="refitem"><b>Random</b>Rand, Seed</div></div><p style="margin-top:9px"><a href="./holyc-reference.html">Function signatures and examples →</a></p></section>
+<section class="sidebox"><h3>Compatibility note</h3><div class="notice">This is not the original TempleOS compiler. It implements a practical HolyC subset and common helper functions. TempleOS graphics, DolDoc, tasking, hardware access, and inline assembly are not emulated.</div></section></aside></div>
+<div class="foot">CppForge HolyC · Code is sent to the remote compiler only when you press Run.</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script>
+const starter=document.getElementById('code').value,TEMPLATE_KEY='cppforge-holyc-starting-template';let savedTemplate=starter;
+try{const s=localStorage.getItem(TEMPLATE_KEY);if(s!==null)savedTemplate=s}catch(e){}
+document.getElementById('code').value=savedTemplate;
+const editor=CodeMirror.fromTextArea(document.getElementById('code'),{mode:'text/x-c++src',theme:'material-darker',lineNumbers:true,indentUnit:4,tabSize:4,matchBrackets:true,autoCloseBrackets:{pairs:"()[]{}<>''\\"\\""},extraKeys:{'Tab':cm=>cm.replaceSelection('    ')}});
+const output=document.getElementById('output'),status=document.getElementById('status'),runButton=document.getElementById('run');
+const runtime=[
+'#include <bits/stdc++.h>',
+'using namespace std;',
+'using I8=signed char; using I16=short; using I32=int; using I64=long long;',
+'using U8=char; using U16=unsigned short; using U32=unsigned int; using U64=unsigned long long;',
+'using F64=double; using Bool=bool; using I0=void; using U0=void;',
+'static void Print(const char *fmt,...){va_list ap;va_start(ap,fmt);vprintf(fmt,ap);va_end(ap);}',
+'static void PutChars(const char*s){if(s)fputs(s,stdout);}',
+'static void PutChar(I64 c){putchar((unsigned char)c);} static I64 GetChar(){return getchar();}',
+'static I64 StrLen(const char*s){return s?(I64)strlen(s):0;}',
+'static I64 StrCmp(const char*a,const char*b){return strcmp(a?a:"",b?b:"");}',
+'static U8* StrCopy(U8*d,const U8*s){if(d&&s)strcpy(d,s);return d;} static U8* StrCat(U8*d,const U8*s){if(d&&s)strcat(d,s);return d;}',
+'static U8* StrFind(const U8*s,const U8*t){return (!s||!t)?nullptr:(U8*)strstr(s,t);}',
+'static void*MAlloc(U64 n){return malloc((size_t)n);} static void Free(void*p){free(p);}',
+'static void*MemSet(void*p,I64 v,U64 n){return memset(p,v,(size_t)n);} static void*MemCopy(void*d,const void*s,U64 n){return memcpy(d,s,(size_t)n);} static I64 MemCmp(const void*a,const void*b,U64 n){return memcmp(a,b,(size_t)n);}',
+'static I64 ToI64(F64 x){return(I64)x;} static U64 ToU64(F64 x){return(U64)x;} static F64 ToF64(I64 x){return(F64)x;} static Bool ToBool(I64 x){return x!=0;}',
+'static I64 Abs(I64 x){return x<0?-x:x;} static F64 Sqrt(F64 x){return sqrt(x);} static F64 Pow(F64 a,F64 b){return pow(a,b);}',
+'static F64 Sin(F64 x){return sin(x);} static F64 Cos(F64 x){return cos(x);} static F64 Tan(F64 x){return tan(x);}',
+'static F64 Floor(F64 x){return floor(x);} static F64 Ceil(F64 x){return ceil(x);} static F64 Round(F64 x){return round(x);}',
+'static I64 MinI64(I64 a,I64 b){return min(a,b);} static I64 MaxI64(I64 a,I64 b){return max(a,b);} static I64 ClampI64(I64 x,I64 a,I64 b){return max(a,min(x,b));}',
+'static void Seed(U64 x){srand((unsigned int)x);} static I64 Rand(){return rand();}'
+].join('\n');
+function translateHolyC(source){
+ let code=source.replace(/\r\n?/g,'\n');
+ code=code.replace(/^\s*#include\s*[<"][^>"]+[>"]\s*$/gm,'');
+ const types=['U0','I0','I8','I16','I32','I64','U8','U16','U32','U64','F64','Bool'];
+ for(const t of types)code=code.replace(new RegExp('\\b'+t+'\\b','g'),t);
+ code=code.replace(/(^|[;{}]\s*)("(?:\\.|[^"\\])*")(\s*(?:,\s*[^;]+)?)\s*;/gm,(m,p,s,args)=>p+'Print('+s+(args.trim()?args:'')+');');
+ code=code.replace(/(^|[;{}]\s*)'((?:\\.|[^'\\])*)'\s*;/gm,(m,p,ch)=>p+'PutChar('+JSON.stringify(ch)+');');
+ const names=[...code.matchAll(/\b(?:U0|I0|I8|I16|I32|I64|U8|U16|U32|U64|F64|Bool)\s+([A-Za-z_]\w*)\s*\(\s*\)/g)].map(x=>x[1]);
+ for(const name of names)code=code.replace(new RegExp('(^|[;{}]\\s*)'+name+'\\s*;(?=\\s*(?:$|\\n|}))','gm'),'$1'+name+'();');
+ return runtime+'\nint main(){\n'+code+'\nreturn 0;\n}\n';
+}
+document.getElementById('saveTemplate').addEventListener('click',()=>{try{savedTemplate=editor.getValue();localStorage.setItem(TEMPLATE_KEY,savedTemplate);status.textContent='Template saved';status.className='status ok'}catch(e){status.textContent='Could not save';status.className='status err'}});
+document.getElementById('reset').addEventListener('click',()=>{editor.setValue(savedTemplate);document.getElementById('stdin').value='';output.textContent='Saved template restored.';status.textContent='Template loaded';status.className='status ok'});
+document.getElementById('snippets').addEventListener('click',e=>{const b=e.target.closest('button[data-code]');if(b){editor.replaceSelection(b.dataset.code);editor.focus()}});
+document.getElementById('showCpp').addEventListener('click',()=>{output.textContent=translateHolyC(editor.getValue());status.textContent='Translated preview';status.className='status'});
+runButton.addEventListener('click',async()=>{
+ runButton.disabled=true;runButton.textContent='Compiling…';status.textContent='Translating';status.className='status';output.textContent='Translating HolyC, then compiling with GCC…';
+ try{
+ const response=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:'gcc-13.2.0',code:translateHolyC(editor.getValue()),stdin:document.getElementById('stdin').value,options:'warning,gnu++17'})});
+ if(!response.ok){const d=await response.text();throw new Error('Compiler service returned HTTP '+response.status+(d?' — '+d.slice(0,250):''))}
+ const data=await response.json(),compile=data.compiler_message||[data.compiler_output,data.compiler_error].filter(Boolean).join('\n'),run=data.program_message||[data.program_output,data.program_error].filter(Boolean).join('\n'),parts=['HOLYC → C++17'];
+ if(compile)parts.push('COMPILER\n'+compile);if(run)parts.push('PROGRAM\n'+run);output.textContent=parts.join('\n\n')||'(No output.)';
+ const failed=Number(data.status)!==0||!!data.signal;status.textContent=failed?'Finished with errors':'Success';status.className='status '+(failed?'err':'ok');
+ }catch(err){output.textContent='Could not reach the compiler.\n'+err.message+'\n\nCheck your internet connection or try again later.';status.textContent='Connection error';status.className='status err'}
+ finally{runButton.disabled=false;runButton.textContent='▶ Run code'}
+});
+</script></body></html>
