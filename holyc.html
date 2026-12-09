@@ -43,12 +43,12 @@ const editor={
  focus:()=>area.focus()
 };
 const snippets=[
-\`U0 Main()
+`U0 Main()
 {
     "Hello, world!\\n";
 }
-Main;\`,
-\`I64 Add(I64 a, I64 b)
+Main;`,
+`I64 Add(I64 a, I64 b)
 {
     return a + b;
 }
@@ -56,26 +56,26 @@ U0 Main()
 {
     "Sum = %d\\n", Add(12, 30);
 }
-Main;\`,
-\`I64 i;
+Main;`,
+`I64 i;
 for (i = 0; i < 10; i++)
 {
     "%d\\n", i;
-}\`,
-\`I64 n = 5;
+}`,
+`I64 n = 5;
 while (n > 0)
 {
     "%d\\n", n;
     n--;
-}\`,
-\`I64 arr[5] = {5, 2, 4, 1, 3};
+}`,
+`I64 arr[5] = {5, 2, 4, 1, 3};
 I64 i;
-for (i = 0; i < 5; i++) "%d ", arr[i];\`,
-\`I64 x = 42;
+for (i = 0; i < 5; i++) "%d ", arr[i];`,
+`I64 x = 42;
 if (x > 10) "large\\n";
-else "small\\n";\`,
-\`U8 *name = "Huseyn";
-"Hello %s!\\n", name;\`
+else "small\\n";`,
+`U8 *name = "Huseyn";
+"Hello %s!\\n", name;`
 ];',
 'I64 x = 42;\\nif (x > 10) "large\\n";\\nelse "small\\n";',
 'U8 *name = "Huseyn";\\n"Hello %s!\\n", name;'
