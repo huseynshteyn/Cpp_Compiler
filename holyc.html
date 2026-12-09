@@ -77,13 +77,44 @@ const runtime=[
 function translateHolyC(source){
  let code=source.replace(/\r\n?/g,'\n');
  code=code.replace(/^\s*#include\s*[<"][^>"]+[>"]\s*$/gm,'');
- const types=['U0','I0','I8','I16','I32','I64','U8','U16','U32','U64','F64','Bool'];
- for(const t of types)code=code.replace(new RegExp('\\b'+t+'\\b','g'),t);
- code=code.replace(/(^|[;{}]\s*|\)\s*|else\s*)("(?:\\.|[^"\\])*")(\s*(?:,\s*[^;]+)?)\s*;/gm,(m,p,s,args)=>p+'Print('+s+(args.trim()?args:'')+');');
- code=code.replace(/(^|[;{}]\s*)'((?:\\.|[^'\\])*)'\s*;/gm,(m,p,ch)=>p+'PutChars('+JSON.stringify(ch)+');');
- const names=[...code.matchAll(/\b(?:U0|I0|I8|I16|I32|I64|U8|U16|U32|U64|F64|Bool)\s+([A-Za-z_]\w*)\s*\(\s*\)/g)].map(x=>x[1]);
- for(const name of names)code=code.replace(new RegExp('(^|[;{}]\\s*)'+name+'\\s*;(?=\\s*(?:$|\\n|}))','gm'),'$1'+name+'();');
- return runtime+'\nint main(){\n'+code+'\nreturn 0;\n}\n';
+ const types='U0|I0|I8|I16|I32|I64|U8|U16|U32|U64|F64|Bool';
+ // Pull function definitions out of the top-level program so C++ never sees nested functions.
+ const functions=[];
+ const fnStart=new RegExp('\\b(?:'+types+')\\s+[A-Za-z_]\\w*\\s*\\([^)]*\\)\\s*\\{','g');
+ let match;
+ while((match=fnStart.exec(code))){
+   const open=code.indexOf('{',match.index), nameMatch=match[0].match(/\b([A-Za-z_]\w*)\s*\([^)]*\)\s*\{$/);
+   if(!nameMatch) continue;
+   let depth=0, quote='', escaped=false, close=-1;
+   for(let i=open;i<code.length;i++){
+     const c=code[i];
+     if(quote){if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c===quote)quote='';continue;}
+     if(c==='"'||c==="'"){quote=c;continue;}
+     if(c==='{')depth++;
+     else if(c==='}'&&--depth===0){close=i;break;}
+   }
+   if(close<0)break;
+   functions.push({name:nameMatch[1],text:code.slice(match.index,close+1),start:match.index,end:close+1});
+   fnStart.lastIndex=close+1;
+ }
+ // Remove definitions from the top-level statements, keeping their original order.
+ let body='',cursor=0;
+ for(const fn of functions){body+=code.slice(cursor,fn.start)+'\n';cursor=fn.end;}
+ body+=code.slice(cursor);
+ function convertOutput(s){
+   s=s.replace(/(^|[;{}]\s*|\)\s*|else\s*)("(?:\\.|[^"\\])*")(\s*(?:,\s*[^;]+)?)\s*;/gm,
+     (m,p,str,args)=>p+'Print('+str+(args.trim()?args:'')+');');
+   s=s.replace(/(^|[;{}]\s*)'((?:\\.|[^'\\])*)'\s*;/gm,
+     (m,p,ch)=>p+'PutChars('+JSON.stringify(ch)+');');
+   return s;
+ }
+ body=convertOutput(body);
+ const functionNames=functions.map(f=>f.name);
+ for(const name of functionNames){
+   body=body.replace(new RegExp('(^|[;{}]\\s*)'+name+'\\s*;(?=\\s*(?:$|\\n|}))','gm'),'$1'+name+'();');
+ }
+ const defs=functions.map(f=>convertOutput(f.text)).join('\n\n');
+ return runtime+'\n'+defs+'\n\nint main(){\n'+body+'\nreturn 0;\n}\n';
 }
 document.getElementById('saveTemplate').addEventListener('click',()=>{try{savedTemplate=editor.getValue();localStorage.setItem(TEMPLATE_KEY,savedTemplate);status.textContent='Template saved';status.className='status ok'}catch(e){status.textContent='Could not save';status.className='status err'}});
 document.getElementById('reset').addEventListener('click',()=>{editor.setValue(savedTemplate);document.getElementById('stdin').value='';output.textContent='Saved template restored.';status.textContent='Template loaded';status.className='status ok'});
