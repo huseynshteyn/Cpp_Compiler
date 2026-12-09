@@ -35,11 +35,11 @@ document.getElementById('code').value=savedTemplate;
 const editor=CodeMirror.fromTextArea(document.getElementById('code'),{mode:'text/x-c++src',theme:'material-darker',lineNumbers:true,indentUnit:4,tabSize:4,matchBrackets:true,autoCloseBrackets:{pairs:"()[]{}<>''\\"\\""},extraKeys:{'Tab':cm=>cm.replaceSelection('    ')}});
 const output=document.getElementById('output'),status=document.getElementById('status'),runButton=document.getElementById('run');
 const snippetCodes=[
-'U0 Main()\\n{\\n    "Hello, world!\\\\n";\\n}\\nMain;',
-'I64 Add(I64 a, I64 b)\\n{\\n    return a + b;\\n}',
-'I64 i;\\nfor (i = 0; i < 10; i++)\\n{\\n    "%d\\\\n", i;\\n}',
-'I64 n = 5;\\nwhile (n > 0)\\n{\\n    "%d\\\\n", n;\\n    n--;\\n}',
-'I64 arr[5] = {5, 2, 4, 1, 3};\\nI64 i;\\nfor (i = 0; i < 5; i++) "%d ", arr[i];',
+'U0 Main()\n{\n    "Hello, world!\\n";\n}\nMain;',
+'I64 Add(I64 a, I64 b)\n{\n    return a + b;\n}',
+'I64 i;\nfor (i = 0; i < 10; i++)\n{\n    "%d\\n", i;\n}',
+'I64 n = 5;\nwhile (n > 0)\n{\n    "%d\\n", n;\n    n--;\n}',
+'I64 arr[5] = {5, 2, 4, 1, 3};\nI64 i;\nfor (i = 0; i < 5; i++) "%d ", arr[i];',
 'I64 x = 42;\\nif (x > 10) "large\\\\n";\\nelse "small\\\\n";',
 'U8 *name = "Huseyn";\\n"Hello %s!\\\\n", name;'
 ];
@@ -72,7 +72,7 @@ function translateHolyC(source){
  const types=['U0','I0','I8','I16','I32','I64','U8','U16','U32','U64','F64','Bool'];
  for(const t of types)code=code.replace(new RegExp('\\b'+t+'\\b','g'),t);
  code=code.replace(/(^|[;{}]\s*)("(?:\\.|[^"\\])*")(\s*(?:,\s*[^;]+)?)\s*;/gm,(m,p,s,args)=>p+'Print('+s+(args.trim()?args:'')+');');
- code=code.replace(/(^|[;{}]\s*)'((?:\\.|[^'\\])*)'\s*;/gm,(m,p,ch)=>p+'PutChar('+JSON.stringify(ch)+');');
+ code=code.replace(/(^|[;{}]\s*)'((?:\\.|[^'\\])*)'\s*;/gm,(m,p,ch)=>p+'PutChars('+JSON.stringify(ch)+');');
  const names=[...code.matchAll(/\b(?:U0|I0|I8|I16|I32|I64|U8|U16|U32|U64|F64|Bool)\s+([A-Za-z_]\w*)\s*\(\s*\)/g)].map(x=>x[1]);
  for(const name of names)code=code.replace(new RegExp('(^|[;{}]\\s*)'+name+'\\s*;(?=\\s*(?:$|\\n|}))','gm'),'$1'+name+'();');
  return runtime+'\nint main(){\n'+code+'\nreturn 0;\n}\n';
